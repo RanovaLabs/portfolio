@@ -26,29 +26,32 @@
     --amber-soft: rgba(184, 122, 30, .12);
     --live: #2C6A4D;
     --live-soft: rgba(44, 106, 77, .11);
-    --bar: #16171A;
+    --bar: #B87A1E;
+    --tint: #E9ECE5; --lift: 0 22px 46px -22px rgba(20, 24, 20, .5);
     --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
     --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #121314; --surface: #1A1B1D; --ink: #ECEBE6; --ink-2: #B4B3AC; --ink-3: #85847D;
-      --rule: #2C2D2F; --amber: #E0A84A; --amber-soft: rgba(224, 168, 74, .14);
-      --live: #6FBF97; --live-soft: rgba(111, 191, 151, .13); --bar: #ECEBE6;
+      --bg: #101214; --surface: #1B1E21; --ink: #ECEBE6; --ink-2: #B4B3AC; --ink-3: #85847D;
+      --rule: #313539; --amber: #E0A84A; --amber-soft: rgba(224, 168, 74, .14);
+      --live: #6FBF97; --live-soft: rgba(111, 191, 151, .13); --bar: #E0A84A;
+    --tint: #191B1D; --lift: 0 22px 46px -18px rgba(0, 0, 0, .8);
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #121314; --surface: #1A1B1D; --ink: #ECEBE6; --ink-2: #B4B3AC; --ink-3: #85847D;
-    --rule: #2C2D2F; --amber: #E0A84A; --amber-soft: rgba(224, 168, 74, .14);
-    --live: #6FBF97; --live-soft: rgba(111, 191, 151, .13); --bar: #ECEBE6;
+    --bg: #101214; --surface: #1B1E21; --ink: #ECEBE6; --ink-2: #B4B3AC; --ink-3: #85847D;
+    --rule: #313539; --amber: #E0A84A; --amber-soft: rgba(224, 168, 74, .14);
+    --live: #6FBF97; --live-soft: rgba(111, 191, 151, .13); --bar: #E0A84A;
+    --tint: #191B1D; --lift: 0 22px 46px -18px rgba(0, 0, 0, .8);
     color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: var(--bg); color: var(--ink);
+    margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink);
     font-family: var(--font-body); font-size: 16px; line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
@@ -59,7 +62,7 @@
   p { margin: 0; }
   ul { margin: 0; padding: 0; list-style: none; }
 
-  .wrap { max-width: 1080px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+  .wrap { max-width: 1140px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
   .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 
   /* top bar */
@@ -71,14 +74,21 @@
   .nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); }
 
   /* hero */
-  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 72px); padding-block: clamp(36px, 7vw, 84px) clamp(48px, 7vw, 88px); align-items: end; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 80px); padding-block: clamp(28px, 4vw, 56px) clamp(48px, 7vw, 88px); align-items: center; }
+  .me { position: relative; max-width: 440px; width: 100%; justify-self: end; }
+  .me::before { content: ""; position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; background: var(--amber); right: -9%; top: -7%; }
+  .me > img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1 / 1.02; object-fit: cover; object-position: 50% 22%; border-radius: 26px; box-shadow: var(--lift); }
+  .me .ledger { position: relative; margin: -56px 18px 0 -28px; box-shadow: var(--lift); }
   .hero h1 { font-size: clamp(2.5rem, 6.2vw, 4.7rem); line-height: 1.02; margin-block: 14px 22px; }
   .hero .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--ink-2); max-width: 46ch; }
-  .hero .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero .meta a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--rule); }
+  .hero .meta a:first-child { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .hero .meta a:hover { border-color: var(--amber); }
 
-  .ledger { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 22px 18px; min-width: 0; }
+  .ledger { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px 14px; min-width: 0; }
   .ledger h2 { font-size: 15px; letter-spacing: 0; margin-bottom: 4px; }
-  .ledger .sub { font-size: 13px; color: var(--ink-3); margin-bottom: 20px; }
+  .ledger .sub { font-size: 13px; color: var(--ink-3); margin-bottom: 12px; }
   .lrow { display: grid; grid-template-columns: 78px minmax(0, 1fr) 62px; gap: 12px; align-items: center; padding-block: 9px; border-top: 1px solid var(--rule); }
   .lrow .name { font-weight: 600; font-size: 14px; }
   .lrow .days { font-family: var(--font-mono); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
@@ -97,9 +107,16 @@
   .sec-head p { color: var(--ink-2); }
 
   /* project entries */
-  .entry { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(16px, 4vw, 48px); padding-block: 30px; border-top: 1px solid var(--rule); }
-  .entry:first-of-type { border-top: 0; padding-top: 0; }
-  .entry .side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .entry { display: grid; grid-template-columns: minmax(0, 350px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); padding-block: clamp(28px, 4vw, 44px); align-items: start; }
+  .entry:first-of-type { padding-top: 0; }
+  .view { --c: #E7CE93; position: relative; height: 400px; overflow: hidden; border-radius: 24px; background: var(--c); }
+  .view .phone { position: absolute; top: 40px; left: 50%; width: 66%; height: auto; transform: translateX(-50%); border-radius: 27px; border: 6px solid #131415; background: #131415; box-shadow: var(--lift); }
+  .view .tv { position: absolute; top: 50%; left: 50%; width: 86%; height: auto; transform: translate(-50%, -50%); border-radius: 8px; border: 5px solid #0B0B0C; box-shadow: var(--lift); }
+  .v-chalkline { --c: #F2BE3A; } .v-afterwards { --c: #A9BCCB; } .v-mirrora { --c: #E79A78; height: 260px; } .v-numberisles { --c: #8FD6BE; }
+  .v-cleverclogs { --c: #B9A2F2; } .v-garagekit { --c: #8DBAF0; } .v-tally-rewards { --c: #A9CDB0; height: 320px; }
+  .id { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .id img { width: 54px; height: 54px; border-radius: 12px; flex: none; box-shadow: 0 0 0 1px rgba(128, 128, 120, .28); }
+  .entry .side { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 16px; }
   .chip { display: inline-flex; align-items: center; gap: 8px; width: fit-content; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .04em; padding: 4px 10px 4px 9px; border-radius: 999px; background: var(--amber-soft); color: var(--ink); }
   .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
   .chip.live { background: var(--live-soft); }
@@ -107,7 +124,7 @@
   .chip.exp { background: transparent; border: 1px solid var(--rule); }
   .chip.exp::before { background: var(--ink-3); }
   .entry .when { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
-  .entry h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.1; margin-bottom: 10px; }
+  .entry h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.1; }
   .entry p { color: var(--ink-2); max-width: 62ch; }
   .entry p + p { margin-top: 10px; }
   .entry .facts { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; max-width: 62ch; }
@@ -118,10 +135,17 @@
   .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; font-size: 14px; font-weight: 500; }
   .entry.small h3 { font-size: 1.3rem; }
 
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .view { background: color-mix(in oklch, var(--c) 52%, #101214); } }
+  :root[data-theme="dark"] .view { background: color-mix(in oklch, var(--c) 52%, #101214); }
+
+  /* full-width tinted bands */
+  #ai, #experience { background: var(--tint); border-top: 0; box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax); }
+  #fintech, #skills { border-top: 0; }
+
   /* working with AI */
-  .practice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 5vw, 64px); }
-  .practice li { padding-block: 20px; border-top: 1px solid var(--rule); min-width: 0; }
-  .practice h3 { font-size: 1.1rem; margin-bottom: 6px; letter-spacing: -0.01em; }
+  .practice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .practice li { padding: 22px 24px 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; min-width: 0; }
+  .practice h3 { font-size: 1.25rem; margin-bottom: 6px; letter-spacing: -0.01em; }
   .practice p { color: var(--ink-2); font-size: 15px; }
 
   /* experience */
@@ -139,28 +163,44 @@
   .award span.role-note { display: block; color: var(--ink-2); font-size: 14px; }
 
   /* skills */
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px 32px; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px; }
   .skills h3 { font-size: 1rem; margin-bottom: 10px; }
   .skills li { padding-block: 3px; font-size: 15px; color: var(--ink-2); }
 
   /* contact */
-  .contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
-  .contact h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.08; }
-  .contact p { color: var(--ink-2); margin-top: 14px; max-width: 52ch; }
-  .reach li { padding-block: 12px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .reach a { font-weight: 500; overflow-wrap: anywhere; }
+  #contact { border-top: 0; padding-top: 0; }
+  .contact { background: #E0A84A; color: #16171A; border-radius: 28px; padding: clamp(28px, 6vw, 60px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 60px); align-items: start; }
+  .contact h2 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.02; }
+  .contact p { margin-top: 16px; max-width: 52ch; }
+  .reach li { padding-block: 13px; border-top: 1px solid rgba(22, 23, 26, .28); display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+  .reach .mono { font-family: var(--font-body); font-size: 15px; letter-spacing: 0; text-transform: none; color: #453717; }
+  .reach a { color: #16171A; font-weight: 500; text-decoration-color: currentColor; overflow-wrap: anywhere; }
+  .reach a:hover { color: #16171A; text-decoration-thickness: 3px; }
+  .reach a:focus-visible { outline-color: #16171A; }
 
-  footer { padding-block: 32px 56px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-3); }
+  footer { padding-block: 32px 56px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-3); }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero { gap: 32px; }
     .contact { grid-template-columns: minmax(0, 1fr); }
+    .me .ledger { margin: -48px 8px 0 -14px; }
+    .entry { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 28px; }
+    .view { height: 330px; }
   }
   @media (max-width: 720px) {
-    .entry { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .entry .side { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .me { justify-self: start; max-width: 400px; }
+    .me::before { right: -4%; top: 5%; }
+    .me .ledger { margin: -48px 14px 0; }
+    .entry { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 26px; }
+    .view, .v-tally-rewards { height: 300px; }
+    .view .phone { width: min(62%, 240px); }
+    .v-mirrora { height: 240px; }
     .practice, .twocol { grid-template-columns: minmax(0, 1fr); }
-    .nav a:nth-child(n+4) { display: none; }
+    .top { gap: 10px; }
+    .brand { white-space: nowrap; font-size: 15.5px; gap: 8px; }
+    .nav { flex-wrap: nowrap; }
+    .nav a:not([href="#shipped"]):not([href="#contact"]) { display: none; }
   }
   @media (prefers-reduced-motion: no-preference) {
     a { transition: color .15s ease; }
@@ -194,6 +234,8 @@
         </div>
       </div>
 
+      <div class="me">
+      <img src="assets/kasun.webp" alt="Kasun Manimel Wadu" width="760" height="942">
       <aside class="ledger" aria-labelledby="ledger-h">
         <h2 id="ledger-h">First commit to App Store</h2>
         <p class="sub">Calendar days, from git history and the public listing.</p>
@@ -213,6 +255,7 @@
           <span></span>
         </div>
       </aside>
+      </div>
     </section>
 
     <section class="block" id="shipped" aria-labelledby="shipped-h">
@@ -223,12 +266,13 @@
       </div>
 
       <article class="entry">
-        <div class="side">
+        <div class="view v-tally"><img class="phone" src="assets/tally.webp" alt="Tally home screen with a star balance and a goal" loading="lazy"></div>
+        <div>
+          <div class="side">
           <span class="chip live">Live on the App Store and Google Play</span>
           <span class="when">Sep 2026 &middot; v1.3</span>
         </div>
-        <div>
-          <h3>Tally: Family Rewards</h3>
+          <div class="id"><img src="assets/icon-tally.png" alt="" width="54" height="54"><h3>Tally: Family Rewards</h3></div>
           <p>A parenting app where adults log a child's good and bad moments, each one moves a points balance, and the balance is spent on goals the child is working toward. Warm and simple on purpose.</p>
           <ul class="facts">
             <li>Siri commands to log a moment or check stars. Logging needs Face ID or a passcode, so a child cannot talk the phone into awarding points.</li>
@@ -246,12 +290,13 @@
       </article>
 
       <article class="entry">
-        <div class="side">
+        <div class="view v-chalkline"><img class="phone" src="assets/chalkline.webp" alt="Chalkline photo of a cracked wall, circled and stamped" loading="lazy"></div>
+        <div>
+          <div class="side">
           <span class="chip live">Live on the App Store</span>
           <span class="when">Sep 2026 &middot; v1.0</span>
         </div>
-        <div>
-          <h3>Chalkline: Site Photo Log</h3>
+          <div class="id"><img src="assets/icon-chalkline.png" alt="" width="54" height="54"><h3>Chalkline: Site Photo Log</h3></div>
           <p>A job-site camera for contractors. Every photo is stamped with the job, time, street address and GPS position, and a whole job exports as one PDF you can hand to a client, an adjuster or a lawyer. The app is a camera. The report is the product.</p>
           <ul class="facts">
             <li>Each photo gets a SHA-256 fingerprint at capture. The report prints it, and the app shows whether a photo is verified, altered or has no fingerprint on record.</li>
@@ -268,12 +313,13 @@
       </article>
 
       <article class="entry">
-        <div class="side">
+        <div class="view v-afterwards"><img class="phone" src="assets/afterwards.webp" alt="Afterwards checklist of steps with deadlines" loading="lazy"></div>
+        <div>
+          <div class="side">
           <span class="chip live">Live on the App Store</span>
           <span class="when">Nov 2026 &middot; v1.0</span>
         </div>
-        <div>
-          <h3>Afterwards: Estate Checklist</h3>
+          <div class="id"><img src="assets/icon-afterwards.png" alt="" width="54" height="54"><h3>Afterwards: Estate Checklist</h3></div>
           <p>When someone dies, nobody hands you a list. Afterwards is fifty-two steps for settling an estate in England and Wales, in the order they happen, with the deadlines that carry a penalty marked clearly. Nothing you enter leaves the phone.</p>
           <ul class="facts">
             <li>The content is a separate project. Every claim carries a source link and a checked date, and a validator fails the build if one is missing.</li>
@@ -289,12 +335,13 @@
       </article>
 
       <article class="entry">
-        <div class="side">
+        <div class="view v-cleverclogs"><img class="phone" src="assets/cleverclogs.webp" alt="Clever Clogs home screen with worlds to explore" loading="lazy"></div>
+        <div>
+          <div class="side">
           <span class="chip live">Live on Google Play</span>
           <span class="when">Nov 2026 &middot; v1.0</span>
         </div>
-        <div>
-          <h3>Clever Clogs: 11+ Prep</h3>
+          <div class="id"><img src="assets/icon-cleverclogs.png" alt="" width="54" height="54"><h3>Clever Clogs: 11+ Prep</h3></div>
           <p>Practice games from Year 1 up to the 11+ in maths, English and reasoning. Children raise a buddy and cheer up grumpy monsters, with questions picked for their school year. App Store version coming soon.</p>
           <ul class="facts">
             <li>Native SwiftUI and Jetpack Compose apps share one generated bank of about 3,200 questions. The game rules are kept identical on both platforms and tested against the real question file.</li>
@@ -311,12 +358,13 @@
       </article>
 
       <article class="entry">
-        <div class="side">
+        <div class="view v-numberisles"><img class="phone" src="assets/numberisles.webp" alt="Number Isles home screen with Pip the dragon" loading="lazy"></div>
+        <div>
+          <div class="side">
           <span class="chip live">Live on Google Play</span>
           <span class="when">Oct 2026 &middot; v1.0</span>
         </div>
-        <div>
-          <h3>Number Isles: Kids Maths</h3>
+          <div class="id"><img src="assets/icon-numberisles.png" alt="" width="54" height="54"><h3>Number Isles: Kids Maths</h3></div>
           <p>A gentle maths adventure for ages 4 to 7. Children hatch Pip the baby dragon and help it grow by counting, making 5 and 10, and taking away across four islands. App Store version coming soon.</p>
           <ul class="facts">
             <li>My first Flutter app: one codebase for iPhone and Android, with every island, character and animation drawn in code rather than image files.</li>
@@ -331,12 +379,13 @@
       </article>
 
       <article class="entry">
-        <div class="side">
+        <div class="view v-garagekit"><img class="phone" src="assets/garagekit.webp" alt="GarageKit jobs list" loading="lazy"></div>
+        <div>
+          <div class="side">
           <span class="chip">In review on both stores</span>
           <span class="when">Dec 2026 &middot; v1.0</span>
         </div>
-        <div>
-          <h3>GarageKit</h3>
+          <div class="id"><img src="assets/icon-garagekit.png" alt="" width="54" height="54"><h3>GarageKit</h3></div>
           <p>An app for independent UK garages to run the day from a phone or tablet: shifts, jobs, MOT and service reminders, and vehicle health checks with photos. Free, with no adverts.</p>
           <ul class="facts">
             <li>One Flutter codebase for iPhone, iPad and Android. Each garage sets its own name and details on first launch.</li>
@@ -351,12 +400,13 @@
       </article>
 
       <article class="entry small">
-        <div class="side">
+        <div class="view v-tally-rewards"><img class="phone" src="assets/tally-rewards.webp" alt="Tally for Android rewards screen" loading="lazy"></div>
+        <div>
+          <div class="side">
           <span class="chip live">Live on Google Play</span>
           <span class="when">Oct 2026</span>
         </div>
-        <div>
-          <h3>Tally for Android</h3>
+          <div class="id"><img src="assets/icon-tally.png" alt="" width="54" height="54"><h3>Tally for Android</h3></div>
           <p>The Tally app ported to Kotlin and Jetpack Compose in a single session. It keeps the same seven-table data model, and its backup format is shared with iOS, so a family can move a backup between platforms. It is live on Google Play, with the same Tally Plus subscription through RevenueCat.</p>
           <div class="tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Room</span><span>Glance widget</span><span>WorkManager</span><span>BiometricPrompt</span></div>
           <div class="links">
@@ -366,12 +416,13 @@
       </article>
 
       <article class="entry small">
-        <div class="side">
+        <div class="view v-mirrora"><img class="tv" src="assets/mirrora.webp" alt="A video mirrored onto a TV with Mirrora" loading="lazy"></div>
+        <div>
+          <div class="side">
           <span class="chip live">Live on Google Play</span>
           <span class="when">Oct 2026 &middot; v1.0</span>
         </div>
-        <div>
-          <h3>Mirrora: Screen Mirror for TV</h3>
+          <div class="id"><img src="assets/icon-mirrora.png" alt="" width="54" height="54"><h3>Mirrora: Screen Mirror for TV</h3></div>
           <p>An Android TV app that turns the TV into a screen-mirroring receiver for iPhone, iPad and Mac. It decodes the FairPlay-encrypted H.264 mirror stream in hardware and keeps the frames since the last keyframe, so the picture recovers instantly when the player reopens. Android has no ALAC decoder, so I wrote one in pure Java and tested it bit-exact against Apple's encoder.</p>
           <p>It runs as a background service that starts with the TV, and falls back to its own mDNS responder on TVs whose system one never answers. Free and open source under the GPL, building on <a href="https://github.com/serezhka/java-airplay">java-airplay</a>.</p>
           <div class="tags"><span>Java</span><span>Android TV</span><span>MediaCodec</span><span>Netty</span><span>mDNS</span><span>GPLv3</span></div>
