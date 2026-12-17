@@ -180,6 +180,17 @@
 
   footer { padding-block: 32px 56px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-3); }
 
+  /* the whole entry opens the app's site: "More" stretches over it, other links sit on top */
+  .entry { position: relative; }
+  .entry .more::after { content: ""; position: absolute; inset: 0; border-radius: 24px; }
+  .entry p a, .entry .links a:not(.more) { position: relative; z-index: 1; }
+  .entry .view { transition: transform .2s ease, box-shadow .2s ease; }
+  .entry:hover .view { box-shadow: 0 0 0 3px var(--amber), var(--lift); }
+  .entry:hover .more { color: var(--amber); }
+  .entry .more:focus-visible { outline: none; }
+  .entry .more:focus-visible::after { outline: 3px solid var(--amber); outline-offset: 2px; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .entry:hover .view { transform: translateY(-4px); } }
+
   /* official store badges: keep them unaltered, equal height, at least 10px apart */
   .links { gap: 12px 14px; align-items: center; }
   .links .badge { display: block; line-height: 0; border-radius: 7px; }
@@ -289,7 +300,7 @@
           <div class="links">
             <a class="badge" href="https://apps.apple.com/gb/app/tally-family-rewards/id6808044470"><img src="assets/badge-app-store.svg" alt="Download Tally on the App Store" width="120" height="40"></a>
             <a class="badge" href="https://play.google.com/store/apps/details?id=com.kasunrmw.tally"><img src="assets/badge-google-play.png" alt="Get Tally on Google Play" width="134" height="40"></a>
-            <a href="https://ranovalabs.github.io/tally/">Website</a>
+            <a class="more" href="https://ranovalabs.github.io/tally/" aria-label="More about Tally: Family Rewards">More</a>
           </div>
         </div>
       </article>
@@ -312,7 +323,7 @@
           <div class="tags"><span>Swift 6</span><span>SwiftData</span><span>CloudKit</span><span>StoreKit 2</span><span>MetricKit</span><span>PDF rendering</span></div>
           <div class="links">
             <a class="badge" href="https://apps.apple.com/gb/app/chalkline-site-photo-log/id6809125738"><img src="assets/badge-app-store.svg" alt="Download Chalkline on the App Store" width="120" height="40"></a>
-            <a href="https://ranovalabs.github.io/chalkline/">Website</a>
+            <a class="more" href="https://ranovalabs.github.io/chalkline/" aria-label="More about Chalkline: Site Photo Log">More</a>
           </div>
         </div>
       </article>
@@ -334,7 +345,7 @@
           <div class="tags"><span>SwiftUI</span><span>StoreKit 2</span><span>Swift Package</span><span>Python tooling</span><span>YAML content</span></div>
           <div class="links">
             <a class="badge" href="https://apps.apple.com/gb/app/afterwards-estate-checklist/id6816051211"><img src="assets/badge-app-store.svg" alt="Download Afterwards on the App Store" width="120" height="40"></a>
-            <a href="https://estateadmin.app/">Website</a>
+            <a class="more" href="https://estateadmin.app/" aria-label="More about Afterwards: Estate Checklist">More</a>
           </div>
         </div>
       </article>
@@ -358,7 +369,7 @@
           <div class="links">
             <a class="badge" href="https://apps.apple.com/gb/app/clever-clogs-11-prep/id6827547230"><img src="assets/badge-app-store.svg" alt="Download Clever Clogs on the App Store" width="120" height="40"></a>
             <a class="badge" href="https://play.google.com/store/apps/details?id=com.kasunrmw.elevenquest"><img src="assets/badge-google-play.png" alt="Get Clever Clogs on Google Play" width="134" height="40"></a>
-            <a href="https://ranovalabs.github.io/cleverclogs/">Website</a>
+            <a class="more" href="https://ranovalabs.github.io/cleverclogs/" aria-label="More about Clever Clogs: 11+ Prep">More</a>
           </div>
         </div>
       </article>
@@ -380,7 +391,7 @@
           <div class="links">
             <a class="badge" href="https://apps.apple.com/gb/app/number-isles-kids-maths/id6827948676"><img src="assets/badge-app-store.svg" alt="Download Number Isles on the App Store" width="120" height="40"></a>
             <a class="badge" href="https://play.google.com/store/apps/details?id=com.ranovalabs.number_isles"><img src="assets/badge-google-play.png" alt="Get Number Isles on Google Play" width="134" height="40"></a>
-            <a href="https://ranovalabs.github.io/numberisles/">Website</a>
+            <a class="more" href="https://ranovalabs.github.io/numberisles/" aria-label="More about Number Isles: Kids Maths">More</a>
           </div>
         </div>
       </article>
@@ -402,7 +413,7 @@
           <div class="tags"><span>Flutter</span><span>Dart</span><span>SQLite</span><span>Supabase</span><span>Local notifications</span></div>
           <div class="links">
             <a class="badge" href="https://play.google.com/store/apps/details?id=com.ranovalabs.garagekit"><img src="assets/badge-google-play.png" alt="Get GarageKit on Google Play" width="134" height="40"></a>
-            <a href="https://ranovalabs.github.io/garagekit/">Website</a>
+            <a class="more" href="https://ranovalabs.github.io/garagekit/" aria-label="More about GarageKit">More</a>
           </div>
         </div>
       </article>
@@ -419,6 +430,7 @@
           <div class="tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Room</span><span>Glance widget</span><span>WorkManager</span><span>BiometricPrompt</span></div>
           <div class="links">
             <a class="badge" href="https://play.google.com/store/apps/details?id=com.kasunrmw.tally"><img src="assets/badge-google-play.png" alt="Get Tally for Android on Google Play" width="134" height="40"></a>
+            <a class="more" href="https://ranovalabs.github.io/tally/" aria-label="More about Tally for Android">More</a>
           </div>
         </div>
       </article>
@@ -436,7 +448,7 @@
           <div class="tags"><span>Java</span><span>Android TV</span><span>MediaCodec</span><span>Netty</span><span>mDNS</span><span>GPLv3</span></div>
           <div class="links">
             <a class="badge" href="https://play.google.com/store/apps/details?id=com.ranovalabs.mirror"><img src="assets/badge-google-play.png" alt="Get Mirrora on Google Play" width="134" height="40"></a>
-            <a href="https://ranovalabs.github.io/mirrora/">Website</a>
+            <a class="more" href="https://ranovalabs.github.io/mirrora/" aria-label="More about Mirrora: Screen Mirror for TV">More</a>
             <a href="https://github.com/RanovaLabs/mirrora">Source code</a>
           </div>
         </div>
