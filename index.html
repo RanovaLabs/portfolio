@@ -111,9 +111,10 @@
   .entry:first-of-type { padding-top: 0; }
   .view { --c: #E7CE93; position: relative; height: 400px; overflow: hidden; border-radius: 24px; background: var(--c); }
   .view .phone { position: absolute; top: 40px; left: 50%; width: 66%; height: auto; transform: translateX(-50%); border-radius: 27px; border: 6px solid #131415; background: #131415; box-shadow: var(--lift); }
+  .view .full { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
   .view .tv { position: absolute; top: 50%; left: 50%; width: 86%; height: auto; transform: translate(-50%, -50%); border-radius: 8px; border: 5px solid #0B0B0C; box-shadow: var(--lift); }
   .v-chalkline { --c: #F2BE3A; } .v-afterwards { --c: #A9BCCB; } .v-mirrora { --c: #E79A78; height: 260px; } .v-numberisles { --c: #8FD6BE; }
-  .v-cleverclogs { --c: #B9A2F2; } .v-garagekit { --c: #8DBAF0; } .v-tally-rewards { --c: #A9CDB0; height: 320px; }
+  .v-cleverclogs { --c: #B9A2F2; } .v-garagekit { --c: #8DBAF0; } .v-drivetheory { height: 260px; } .v-tally-rewards { --c: #A9CDB0; height: 320px; }
   .id { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
   .id img { width: 54px; height: 54px; border-radius: 12px; flex: none; box-shadow: 0 0 0 1px rgba(128, 128, 120, .28); }
   .entry .side { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 16px; }
@@ -211,7 +212,7 @@
     .entry { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 26px; }
     .view, .v-tally-rewards { height: 300px; }
     .view .phone { width: min(62%, 240px); }
-    .v-mirrora { height: 240px; }
+    .v-mirrora, .v-drivetheory { height: 240px; }
     .practice, .twocol { grid-template-columns: minmax(0, 1fr); }
     .top { gap: 10px; }
     .brand { white-space: nowrap; font-size: 15.5px; gap: 8px; }
@@ -323,6 +324,29 @@
             <a class="badge" target="_blank" rel="noopener" href="https://apps.apple.com/gb/app/clever-clogs-11-prep/id6827547230"><img src="assets/badge-app-store.svg" alt="Download Clever Clogs on the App Store" width="120" height="40"></a>
             <a class="badge" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.kasunrmw.elevenquest"><img src="assets/badge-google-play.png" alt="Get Clever Clogs on Google Play" width="134" height="40"></a>
             <a class="more" href="https://ranovalabs.co.uk/cleverclogs/" aria-label="More about Clever Clogs: 11+ Prep">More</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="view v-drivetheory"><img class="full" src="assets/drivetheory.webp" alt="A learner car waiting at a roundabout in a Drive Theory 3D lesson" loading="lazy"></div>
+        <div>
+          <div class="side">
+          <span class="chip live">Live on Google Play</span>
+          <span class="when">Dec 2026 &middot; v1.1</span>
+        </div>
+          <div class="id"><img src="assets/icon-drivetheory.png" alt="" width="54" height="54"><h3>Drive Theory 3D</h3></div>
+          <p>UK driving theory you can watch happen. Twenty-three lessons explain the Highway Code in plain English, each with a 3D animation you can pause and look around, followed by mock tests, hazard perception clips and a road signs quiz.</p>
+          <ul class="facts">
+            <li>One three.js codebase runs as the website and, through Capacitor, as the app. Roads, cars and signs are 3D scenes drawn live, not video.</li>
+            <li>Optional Google or Apple sign-in keeps progress in step across devices, using a small Cloudflare Worker and database.</li>
+            <li>Eleven languages, including right-to-left Arabic and Urdu, with lessons read aloud.</li>
+            <li>Free to start, with a one-off unlock and no subscription.</li>
+          </ul>
+          <div class="tags"><span>JavaScript</span><span>three.js</span><span>Capacitor</span><span>Cloudflare Workers</span><span>In-app purchase</span></div>
+          <div class="links">
+            <a class="badge" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.ranovalabs.drivetheory"><img src="assets/badge-google-play.png" alt="Get Drive Theory 3D on Google Play" width="134" height="40"></a>
+            <a class="more" href="https://ranovalabs.co.uk/drivetheory/" aria-label="More about Drive Theory 3D">More</a>
           </div>
         </div>
       </article>
@@ -513,7 +537,7 @@
       <div class="twocol">
         <div>
           <h3>Work</h3>
-          <div class="role"><strong>Ranova Labs Ltd</strong><span class="mono">Founder and iOS Developer &middot; Sep 2026 – present</span><p>My own app studio: Tally, Number Isles, Clever Clogs and GarageKit on the App Store and Google Play, Chalkline and Afterwards on the App Store, and Mirrora on Google Play. I handle everything from architecture to App Review, using AI-assisted development with Claude Code.</p></div>
+          <div class="role"><strong>Ranova Labs Ltd</strong><span class="mono">Founder and iOS Developer &middot; Sep 2026 – present</span><p>My own app studio: Tally, Number Isles, Clever Clogs and GarageKit on the App Store and Google Play, Chalkline and Afterwards on the App Store, and Drive Theory 3D and Mirrora on Google Play. I handle everything from architecture to App Review, using AI-assisted development with Claude Code.</p></div>
           <div class="role"><strong>MarvelStacks</strong><span class="mono">iOS Developer, later Lead iOS Developer (part-time) &middot; Jul 2023 – present</span><p>Develop and ship iOS features end to end in Swift and SwiftUI, build prototypes during technical scoping, and integrate REST APIs.</p></div>
           <div class="role"><strong>EPIC Lanka</strong><span class="mono">Associate Technical Lead &middot; Jan 2020 – Sep 2022</span><p>Led a team of mobile developers delivering wallet and banking apps across iOS, Android, Flutter and React Native. Resolved compliance issues and security vulnerabilities, ran technical hiring and mentoring, and contributed to tender submissions.</p></div>
           <div class="role"><strong>EPIC Lanka</strong><span class="mono">Software Engineer, later Senior Software Engineer &middot; Dec 2015 – Dec 2019</span><p>Designed and built native iOS and Android apps for core banking and mobile wallet products.</p></div>
