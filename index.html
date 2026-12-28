@@ -143,6 +143,14 @@
   #ai, #experience { background: var(--tint); border-top: 0; box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax); }
   #fintech, #skills { border-top: 0; }
 
+  /* services */
+  .offer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+  .offer li { border-top: 2px solid var(--amber); padding-top: 16px; }
+  .offer h3 { font-size: 1.25rem; margin-bottom: 6px; letter-spacing: -0.01em; }
+  .offer p { color: var(--ink-2); font-size: 15px; }
+  .ask { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; margin-top: 32px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; background: var(--ink); color: var(--bg); }
+  .ask:hover { background: var(--amber); color: var(--bg); }
+
   /* working with AI */
   .practice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .practice li { padding: 22px 24px 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; min-width: 0; }
@@ -213,7 +221,7 @@
     .view, .v-tally-rewards { height: 300px; }
     .view .phone { width: min(62%, 240px); }
     .v-mirrora, .v-drivetheory { height: 240px; }
-    .practice, .twocol { grid-template-columns: minmax(0, 1fr); }
+    .practice, .twocol, .offer { grid-template-columns: minmax(0, 1fr); }
     .top { gap: 10px; }
     .brand { white-space: nowrap; font-size: 15.5px; gap: 8px; }
     .nav { flex-wrap: nowrap; }
@@ -231,6 +239,7 @@
     <a class="brand" href="#top"><i aria-hidden="true"></i>Kasun Manimel Wadu</a>
     <nav class="nav" aria-label="Sections">
       <a href="#shipped">Shipped</a>
+      <a href="#services">Services</a>
       <a href="#ai">With AI</a>
       <a href="#fintech">Fintech</a>
       <a href="#experience">Experience</a>
@@ -480,6 +489,20 @@
       </article>
     </section>
 
+    <section class="block" id="services" aria-labelledby="services-h">
+      <div class="sec-head">
+        <div class="mono">Services</div>
+        <h2 id="services-h">Mobile and web apps for clients</h2>
+        <p>Through my studio, <a href="https://ranovalabs.co.uk/#build">Ranova Labs</a>, I design and develop bespoke apps for clients. I take on projects of any size, from a focused first release to a complete platform.</p>
+      </div>
+      <ul class="offer">
+        <li><h3>Mobile apps</h3><p>Designed and developed for iPhone, iPad and Android.</p></li>
+        <li><h3>Web apps</h3><p>Responsive applications for desktop and mobile browsers.</p></li>
+        <li><h3>Projects of any scale</h3><p>From a first release to multi-user systems with accounts and shared data.</p></li>
+      </ul>
+      <a class="ask" href="mailto:hello@ranovalabs.co.uk?subject=Project%20enquiry">Discuss your project</a>
+    </section>
+
     <section class="block" id="ai" aria-labelledby="ai-h">
       <div class="sec-head">
         <div class="mono">AI-assisted development</div>
@@ -595,6 +618,7 @@
           <p>I want to meet developers, founders, designers and anyone trying new ways of making products. I am open to collaborating on interesting projects, open-source and community work, and to sharing what I have learned about mobile, fintech and AI-assisted development.</p>
         </div>
         <ul class="reach">
+          <li><span class="mono">Projects</span><a href="mailto:hello@ranovalabs.co.uk?subject=Project%20enquiry">hello@ranovalabs.co.uk</a></li>
           <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/kasunranganamw">linkedin.com/in/kasunranganamw</a></li>
           <li><span class="mono">GitHub</span><a href="https://github.com/RanovaLabs">github.com/RanovaLabs</a></li>
           <li><span class="mono">Studio</span><a href="https://ranovalabs.co.uk/">Ranova Labs</a></li>
